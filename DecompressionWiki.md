@@ -1,6 +1,6 @@
 # HTTP compression
 
-Compression makes data transmission in HTTP faster. Clients advertise their preferred compression
+Compression gives you faster HTTP downloads. Clients advertise their preferred compression
 schemes when accessing a resource. Servers choose to send a compressed version of this resource
 using one of those schemes, utilizing client's CPU capabilities to save both bandwidth and time.
 It's almost always the case that you'd want your HTTP response compressed.
@@ -8,7 +8,7 @@ It's almost always the case that you'd want your HTTP response compressed.
 ## Decompressing a response
 
 One caveat concerning the HTTP client is that it has [no native decompression support][so_question].
-A solution to this is to use a natively supported `InputStream` decompressor (e.g. `GZIPInputStream`) 
+A solution to this is to use an available `InputStream` decompressor (e.g. `GZIPInputStream`) 
 corresponding to the value of the `Content-Encoding` header. But this forces us to always use an
 `InputStream` body, which effectively throws away most of the flexibility the client's API provides.
 We're back at the blocking realm again! We can definitely do better that this.
@@ -30,16 +30,13 @@ type you want!
 Note also that, if the response is compressed, your handler won't see any `Content-Encoding` or
 `Content-Length` headers. This is simply because they'll be outdated in that case.
 
-## BodyDecoder
+## `BodyDecoder`
 
 What makes this possible is the [`BodyDecoder`][BodyDecoder] interface. A `BodyDecoder` is a normal
 `BodySubscriber` but with the added semantics of a `Flow.Processor`. It intercepts the flow of bytes
 from the HTTP client and decodes each `List<ByteBuffer>` individually. It then forwards the decoded
 bytes into a downstream `BodySubscriber`, which itself converts those into the desired response
-body. A `BodyDecoder.Factory` for a certain encoding is registered as a service-provider. What the
-handler returned by `MoreBodyHandlers::decoding` does is that it looks up a registered
-`BodyDecoder.Factory` matching the inferred response encoding. It then returns a `BodyDecoder` 
-instance created by that factory with the given handler's result as it's downstream.
+body.
 
 ### Scheduling signals
 
@@ -54,7 +51,7 @@ A `BodyDecoder` has two modes for scheduling downstream signals:
   performance. It's generally a good idea to use the synchronous mode and only switch if measurement 
   detects any improvement gained from the asynchronous mode.
 
-## Adding your decoders
+### Extending decompression support
 
 Adding support for a certain encoding is a matter of providng a `BodyDecoder.Factory`
 implementation. However, implementing the `Flow.Publisher` semantics of `BodyDecoder` can be a
@@ -120,11 +117,15 @@ module my.module {
 }
 ```
 
-The core module has default support for deflate and gzip. There is also a module providing
-support for brotli.
+### Supported encodings
+
+The core module has default support for deflate and gzip. There is also a [module][methanol_brotli]
+providing support for [brotli][google_brotli].
 
 [so_question]: https://stackoverflow.com/questions/53502626/does-java-http-client-handle-compression
 [MoreBodyHandlers_decoding]: <https://mizosoft.github.io/methanol/1.x/doc/methanol/com/github/mizosoft/methanol/MoreBodyHandlers.html#decoding(java.net.http.HttpResponse.BodyHandler>
 [BodyDecoder]: https://mizosoft.github.io/methanol/1.x/doc/methanol/com/github/mizosoft/methanol/BodyDecoder.html
 [AsyncBodyDecoder]: https://mizosoft.github.io/methanol/1.x/doc/methanol/com/github/mizosoft/methanol/dec/AsyncBodyDecoder.html
 [AsyncDecoder]: https://mizosoft.github.io/methanol/1.x/doc/methanol/com/github/mizosoft/methanol/dec/AsyncDecoder.html
+[methanol_brotli]: https://github.com/mizosoft/methanol/tree/master/methanol-brotli
+[google_brotli]: https://github.com/google/brotli
