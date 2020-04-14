@@ -8,6 +8,8 @@ Methanol makes it easy to submit form bodies in multiple formats.
 often used with `<form>` HTML tags. Data in this body is added as a sequence of basic `String`
 key-value pairs and serialized into a URL-encoded string.
 
+### Example
+
 In this example, a Wikipedia article is downloaded to the filesystem using a search query:
 
 ```java
@@ -39,6 +41,8 @@ multipart body has one or more parts separated by a boundary, where each part is
 but you can use any other subtype as well. `MultipartBodyPublisher.Builder`'s API is flexible enough
 for adding any combination of body parts you want. The builder also has convenient methods for 
 directly adding form parts (those with a `Content-Disposition: form-data` header).
+
+### Example
 
 This example uploads an image to the [imgur][imgur] image sharing service:
 
