@@ -1,9 +1,9 @@
 # HTTP compression
 
-Compression gives you faster HTTP downloads. Clients advertise their preferred compression
-schemes when accessing a resource. Servers choose to send a compressed version of this resource
-using one of those schemes, utilizing client's CPU capabilities to save both bandwidth and time.
-It's almost always the case that you'd want your HTTP response compressed.
+Compression makes data transmission in HTTP faster. Clients advertise their preferred compression
+schemes when accessing a resource. Servers respond with a compressed version of this resource using
+one of those schemes, utilizing client's CPU to save bandwidth and time. It's almost always the case
+that you'd want your HTTP response compressed.
 
 ## Decompressing a response
 
@@ -11,7 +11,7 @@ One caveat concerning the HTTP client is that it has [no native decompression su
 A solution to this is to use an available `InputStream` decompressor (e.g. `GZIPInputStream`) 
 corresponding to the value of the `Content-Encoding` header. But this forces us to always use an
 `InputStream` body, which effectively throws away most of the flexibility the client's API provides.
-We're back at the blocking realm again! We can definitely do better that this.
+We're back at the blocking realm again! We can definitely do better than this.
 
 With Methanol, all you need is to simply wrap your `BodyHandler` with
 [`MoreBodyHandlers::decoding`][MoreBodyHandlers_decoding]:
@@ -48,8 +48,10 @@ A `BodyDecoder` has two modes for scheduling downstream signals:
   to overlapped processing between the two subscribers (both can work asynchronously at different
   rates). Note, however, that the overhead of managing the executor itself might overwhelm any
   improvement gained from the decoder and the downstream running asynchronously, possibly decreasing
-  performance. It's generally a good idea to use the synchronous mode and only switch if measurement 
-  detects any improvement gained from the asynchronous mode.
+  performance.
+
+It's generally a good idea to only use the asynchronous mode if measurement detects any improvement
+over the synchronous one.
 
 ### Extending decompression support
 
@@ -59,7 +61,7 @@ challenge if you're not using a reactive-streams library. [`AsyncBodyDecoder`][A
 provided for that purpose. This class, along with its sibling interface
 [`AsyncDecoder`][AsyncDecoder], allows you to only focus on your decompression logic. For the sake
 of an example, let's add support for the `identity` encoding (note that this is not really needed as
- `identity` is not a valid value for `Content-Encoding`).
+`identity` is not a valid value for `Content-Encoding`).
 
 Decoding is simply done as zero or more `decode(source, sink)` rounds finalized by one final round,
 each with the currently available input. After the final round, `AsyncDecoder` must've completely
@@ -107,12 +109,12 @@ public class IdentityBodyDecoderFactory implements BodyDecoder.Factory {
 }
 ```
 
-Then declare your provider to be discoverable by Methanol. For example if you're using the module
-path, your `module-info.java` should have a `provides...with` clause like this:
+Then declare your provider to be discoverable by Methanol. For example if you have a
+`module-info.java`, you add a `provides...with` clause as follows:
 
 ```java
 module my.module {
-  ...
+   ...
   provides BodyDecoder.Factory with IdentityBodyDecoderFactory;
 }
 ```

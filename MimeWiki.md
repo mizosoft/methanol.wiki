@@ -10,21 +10,21 @@ provides a non-trivial [`MediaType`][MediaType] class.
 You can obtain a `MediaType` instance from its individual components:
 
 ```java
-var appJsonUtf8 = MediaType.of("application", "json", Map.of("charset", "utf-8"));
+MediaType appJsonUtf8 = MediaType.of("application", "json", Map.of("charset", "utf-8"));
 ```
 
 Or parse it from its string representation:
 
 ```java
-var appJsonUtf8 = MediaType.parse("application/json; charset=utf-8");
+MediaType appJsonUtf8 = MediaType.parse("application/json; charset=utf-8");
 ```
 
-You can also query each of its components like the type or charset. This may come in handy, for
+You can then query each of its components like the type or charset. This may come in handy, for
 example, in identifying the charset of a response:
 
 ```java
 HttpResponse<CharBuffer> response = client.send(request, info -> {
-  var charset = info.headers()
+  Charset charset = info.headers()
       .firstValue("Content-Type")
       .map(type -> MediaType.parse(type).charsetOrDefault(StandardCharsets.UTF_8))
       .orElse(StandardCharsets.UTF_8);
@@ -40,24 +40,24 @@ called [media ranges][media_ranges] and are often used in places like the `Accep
 You can create a media range like any other media type:
 
 ```java
-var anyText = MediaType.parse("text/*");
+MediaType anyText = MediaType.parse("text/*");
 assertTrue(anyText.hasWildcard());
 ```
 
 Then check for inclusion of other types (or ranges) with `MediaType::includes`:
 
 ```java
-var textHtml = MediaType.parse("text/html");
+MediaType textHtml = MediaType.parse("text/html");
 assertTrue(anyText.includes(textHtml));
 
-var appJson = MediaType.parse("application/json");
+MediaType appJson = MediaType.parse("application/json");
 assertFalse(anyText.includes(appJson));
 ```
 
 There is also `MediaType::isCompatibleWith` which similarly checks for inclusion but is commutative.
 
 ```java
-var textPlain = MediaType.parse("text/plain; charset=utf-8");
+MediaType textPlain = MediaType.parse("text/plain; charset=utf-8");
 assertTrue(anyText.isCompatibleWith(textPlain));
 assertTrue(textPlain.isCompatibleWith(anyText));
 ```
@@ -68,7 +68,7 @@ This is particularly useful when it comes to implementing generic [`BodyAdapters
 
 `MimeBodyPublisher` is a mixin-style interface for body publishers that know their body's media
 type. The interface is recognized by [multipart bodies][multipart_bodies] and the
-[extended `HttpClient`](HttpClientPlusWiki.md) in that any `MimeBodyPublisher` will have it's
+[extended `HttpClient`](MethanolClientWiki.md) in that any `MimeBodyPublisher` will have it's
 `Content-Type` header implicitly added.
 
 You can adapt an existing `BodyPublisher` into a `MimeBodyPublisher` using
@@ -76,9 +76,9 @@ You can adapt an existing `BodyPublisher` into a `MimeBodyPublisher` using
 
 ```java
 static MimeBodyPublisher ofMimeBody(String body, MediaType mediaType) {
-  var charset = mediaType.charsetOrDefault(StandardCharsets.UTF_8);
-  var bodyPublisher = BodyPublishers.ofString(body, charset);
-  return MoreBodyPublishers.ofMediaType(bodyPublisher, mediaType);
+  Charset charset = mediaType.charsetOrDefault(StandardCharsets.UTF_8);
+  BodyPublisher body = BodyPublishers.ofString(body, charset);
+  return MoreBodyPublishers.ofMediaType(body, mediaType);
 }
 ```
 

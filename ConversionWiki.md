@@ -22,13 +22,10 @@ final Methanol client = Methanol.newBuilder()
     .build();
 
 GitHubUser getUser(String name) throws IOException, InterruptedException {
-  var request = MutableRequest.GET("/users/" + name);
+  MutableRequest request = MutableRequest.GET("/users/" + name)
       .header("Accept", "application/json");
   HttpResponse<GitHubUser> response =
       client.send(request, MoreBodyHandlers.ofObject(GitHubUser.class));
-  if (response != response.statusCode())) {
-    throw new IOException("failed response: " + response.statusCode());
-  }
   return response.body();
 }
 
@@ -44,13 +41,10 @@ Or give it a [`TypeRef`][TypeRef] if you wanna get fancier with generics:
 
 ```java
 List<GitHubUser> getFollowers(String userName) throws IOException, InterruptedException {
-  var request = MutableRequest.GET("/users/" + userName + "/followers")
+  MutableRequest request = MutableRequest.GET("/users/" + userName + "/followers")
       .header("Accept", "application/json");
   HttpResponse<List<GitHubUser>> response =
       client.send(request, MoreBodyHandlers.ofObject(new TypeRef<List<GitHubUser>>() {}));
-  if (response != response.statusCode())) {
-    throw new IOException("failed response: " + response.statusCode());
-  }
   return response.body();
 }
 ```
@@ -62,12 +56,9 @@ static final MediaType APPLICATION_JSON = MediaType.of("application", "json");
 
 String renderMarkdown(RenderRequest renderRequest) throws IOException, InterruptedException {
   // No need to set Content-Type if using Methanol client!
-  var request = MutableRequest.POST(
+  MutableRequest request = MutableRequest.POST(
       "/markdown", MoreBodyPublishers.ofObject(renderRequest, APPLICATION_JSON));
   HttpResponse<String> response = client.send(request, BodyHandlers.ofString());
-  if (response != response.statusCode())) {
-    throw new IOException("failed response: " + response.statusCode());
-  }
   return response.body();
 }
 
