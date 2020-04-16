@@ -15,6 +15,7 @@ In this example, a Wikipedia article is downloaded to the filesystem using a sea
 ```java
 Methanol client = Methanol.newBuilder()
     .baseUri("https://en.wikipedia.org")
+    .redirect(HttpClient.Redirect.NORMAL)
     .build();
 FormBodyPublisher body = FormBodyPublisher.newBuilder()
     .query("search", "Bohemian Rhapsody")
@@ -67,8 +68,9 @@ try (Reader reader = response.body()) {
   String link = com.google.gson.JsonParser.parseReader(reader)
       .getAsJsonObject()
       .getAsJsonObject("data")
-      .get("link");
-  System.out.println("Image link: " + link);
+      .get("link")
+      .getAsString();
+  System.out.println("Link: " + link);
 }
 ```
 
@@ -84,7 +86,7 @@ You can explicitly specify a form-part's media type by adding it as a `MimeBodyP
 String xmlDoc = ...
 MediaType appXml = MediaType.of("application", "xml");
 MultipartBodyPublisher form = MultipartBodyPublisher.newBuilder()
-    .formPart("document", MoreBodyPublishers.ofMediaType(BodyPublisher.ofString(xmlDoc), appXml))
+    .formPart("document", MoreBodyPublishers.ofMediaType(BodyPublishers.ofString(xmlDoc), appXml))
      ...
     .build();
 ```

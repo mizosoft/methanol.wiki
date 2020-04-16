@@ -83,7 +83,7 @@ Methanol client = Methanol.newBuilder()
     .baseUri("https://api.github.com")
     .build();
 Publisher<HttpResponse<String>> publisher =
-    client.exchange(MutableRequest.GET("/user/trovalds"), BodyHandlers.ofString());
+    client.exchange(MutableRequest.GET("/users/trovalds"), BodyHandlers.ofString());
 
 publisher.subscribe(new Subscriber<>() {
   @Override public void onSubscribe(Subscription subscription) {
@@ -115,8 +115,15 @@ better control of the stream:
 ```java
 Methanol client = Methanol.create(); // default version is HTTP_2
 MutableRequest request = MutableRequest.GET("https://http2.golang.org/serverpush");
-Publisher<HttpResponse<String>> publisher =
-    client.exchange(request, BodyHandlers.ofString(), promise -> BodyHandlers.ofString());
+Publisher<HttpResponse<Path>> publisher =
+    client.exchange(
+        request,
+        BodyHandlers.ofFile(Path.of("index.html")),
+        promise -> {
+          // Save to a file having the name of the pushed resource
+          Path path = Path.of(promise.uri().getPath());
+          return BodyHandlers.ofFile(path.getName(path.getNameCount() - 1));
+        });
 JdkFlowAdapter.flowPublisherToFlux(publisher)
     .filter(res -> res.statusCode() == 200)
     .map(HttpResponse::body)

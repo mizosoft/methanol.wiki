@@ -77,8 +77,8 @@ You can adapt an existing `BodyPublisher` into a `MimeBodyPublisher` using
 ```java
 static MimeBodyPublisher ofMimeBody(String body, MediaType mediaType) {
   Charset charset = mediaType.charsetOrDefault(StandardCharsets.UTF_8);
-  BodyPublisher body = BodyPublishers.ofString(body, charset);
-  return MoreBodyPublishers.ofMediaType(body, mediaType);
+  BodyPublisher bodyPublisher = BodyPublishers.ofString(body, charset);
+  return MoreBodyPublishers.ofMediaType(bodyPublisher, mediaType);
 }
 ```
 
