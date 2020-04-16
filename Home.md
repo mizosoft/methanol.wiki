@@ -23,7 +23,7 @@ Non-goals:
 Most features provided by Methanol are [reactive-streams](http://www.reactive-streams.org/) extensions.
 It's a reactive HTTP client we're trying to extend after all. If you're wondering which of the wild
 reactive-streams implementations Methanol is using, the answer is *none*. Methanol has its native
-`Flow.*` implementations; the core module currently has zero runtime dependencies. This was resolved 
+`Flow.*` implementations; the core module currently has zero runtime dependencies. This was resolved
 due to a couple of reasons:
 
 * Most prominent reactive-streams implementations are non-trivial dependencies; Methanol is meant to

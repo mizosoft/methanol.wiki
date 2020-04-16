@@ -70,7 +70,7 @@ Additionally, it also allows setting a relative or empty `URI` (standard `HttpRe
 doesn't). This is useful when the request is sent over a `Methanol` client with a base `URI` against
 which the relative one is resolved.
 
-If you still want immutability, you may use `MutableRequest::build` for getting an immutable
+If you still want immutability, you can use `MutableRequest::build` for getting an immutable
 `HttpRequest` snapshot.
 
 ## `Publisher<HttpResponse<T>>`
@@ -104,7 +104,7 @@ publisher.subscribe(new Subscriber<>() {
 ```
 
 Here, the publisher acts as a `Mono` source which publishes the response when requested then
-completes the subscriber either normally if successful or exceptionally if the request fails.
+completes the subscriber either normally if successful, or exceptionally if the request fails.
 
 ### Push promises
 

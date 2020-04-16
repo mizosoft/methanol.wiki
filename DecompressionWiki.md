@@ -8,7 +8,7 @@ that you'd want your HTTP response compressed.
 ## Decompressing a response
 
 One caveat concerning the HTTP client is that it has [no native decompression support][so_question].
-A solution to this is to use an available `InputStream` decompressor (e.g. `GZIPInputStream`) 
+A solution to this is to use an available `InputStream` decompressor (e.g. `GZIPInputStream`)
 corresponding to the value of the `Content-Encoding` header. But this forces us to always use an
 `InputStream` body, which effectively throws away most of the flexibility the client's API provides.
 We're back at the blocking realm again! We can definitely do better than this.
@@ -25,7 +25,7 @@ header is present. If so, the body is decompressed accordingly. Otherwise, it ac
 delegates to your handler directly.
 
 Note that it doesn't matter which `BodyHandler` you are using; you can have whatever response body
-type you want! 
+type you want!
 
 Note also that, if the response is compressed, your handler won't see any `Content-Encoding` or
 `Content-Length` headers. This is simply because they'll be outdated in that case.

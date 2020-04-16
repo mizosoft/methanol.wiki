@@ -32,7 +32,7 @@ System.out.println("Saved to: " + response.body());
 
 Note that `FormBodyPublisher` implements [`MimeBodyPublisher`](MimeWiki.md#mimebodypublisher) so it
 knows it's request's `Content-Type`, which will be transparently added by the
-[`Methanol`](HttpClientPlusWiki.md) client.
+[`Methanol`](MethanolClientWiki.md) client.
 
 ## Multipart
 

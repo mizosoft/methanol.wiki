@@ -81,9 +81,9 @@ that object's serialized form.
 You add support for schemes and object types by installing matching `Decoder` and `Encoder`
 adapters. Methanol has the following adapter modules:
 
-  * [methanol-gson][methanol_gson]: JSON conversion with Gson
-  * [methanol-jackson][methanol_jackson]: JSON conversion with Jackson
-  * [methanol-protobuf][methanol_protobuf]: Support for Protocol Buffers
+* [methanol-gson][methanol_gson]: JSON conversion with Gson
+* [methanol-jackson][methanol_jackson]: JSON conversion with Jackson
+* [methanol-protobuf][methanol_protobuf]: Support for Protocol Buffers
   
 Note that implementations are not service-provided by default. See each module's `README` for how
 to install.
@@ -108,7 +108,7 @@ the client out of threads and even lurking deadlocks due to a pre-JDK13
 
 Following [Javadoc's][BodyHandlers_mapping_jdk13] advice, `MoreBodyHandlers` declares `T` and
 `Supplier<T>` variants for dynamically handling a response. Use
-[`MoreBodyHandlers::ofObject`][MoreBodyHandlers_ofObject] to get an `HttpResponse<T>`, which will 
+[`MoreBodyHandlers::ofObject`][MoreBodyHandlers_ofObject] to get an `HttpResponse<T>`, which will
 typically buffer the body into memory then decode from there. This is fine for bodies with relatively
 small sizes. Use [`MoreBodyHandlers::ofDeferredObject`][MoreBodyHandlers_ofDeferredObject] to get an
 `HttpResponse<Supplier<T>>`, which will be completed immediately after headers are received,
