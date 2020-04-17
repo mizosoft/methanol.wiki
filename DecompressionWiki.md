@@ -5,7 +5,7 @@ schemes when accessing a resource. Servers respond with a compressed version of 
 one of those schemes, utilizing client's CPU to save bandwidth and time. It's almost always the case
 that you'd want your HTTP response compressed.
 
-## Decompressing a response
+## Response decompression
 
 One caveat concerning the HTTP client is that it has [no native decompression support][so_question].
 A solution to this is to use an available `InputStream` decompressor (e.g. `GZIPInputStream`)

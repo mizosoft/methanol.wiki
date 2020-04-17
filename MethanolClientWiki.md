@@ -1,4 +1,4 @@
-# Extending the `HttpClient`
+# Custom `HttpClient`
 
 Methanol has a custom implementation of `HttpClient` that allows request decoration and dispatching
 async requests as `Publisher<HttpResponse<T>>`.

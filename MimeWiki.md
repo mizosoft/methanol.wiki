@@ -5,7 +5,7 @@ They play a very important role in identifying how a response body should be app
 doesn't have a standard way of representing or manipulating media types. For that purpose, Methanol
 provides a non-trivial [`MediaType`][MediaType] class.
 
-## Creating a `MediaType`
+## `MediaType`
 
 You can obtain a `MediaType` instance from its individual components:
 

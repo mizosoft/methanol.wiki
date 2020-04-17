@@ -1,4 +1,4 @@
-# Sending form bodies
+# Sending forms
 
 Methanol makes it easy to submit form bodies in multiple formats.
 
